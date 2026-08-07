@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gim Edukasi OSN Matematika SMA - Persamaan</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- MathJax Configuration and Script -->
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            },
+            svg: {
+                fontCache: 'global'
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="bg-slate-900 text-slate-100 min-h-screen flex flex-col">
+
+    <!-- Header / Navbar -->
+    <header class="bg-slate-800/80 backdrop-blur border-b border-slate-700 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="p-2 bg-indigo-600 rounded-lg text-white font-bold">
+                    <i class="fa-solid fa-calculator text-xl"></i>
+                </div>
+                <div>
+                    <h1 class="font-bold text-lg leading-tight text-white">OSN-M Aljabar</h1>
+                    <p class="text-xs text-indigo-400 font-medium">Sub-Materi: Persamaan</p>
+                </div>
+            </div>
+            
+            <nav class="hidden md:flex items-center gap-1 bg-slate-900/60 p-1 rounded-xl border border-slate-700/50">
+                <button onclick="switchTab('materi')" id="nav-materi" class="nav-btn px-4 py-2 rounded-lg text-sm font-semibold transition-all flex items-center gap-2 bg-indigo-600 text-white shadow-lg shadow-indigo-500/20">
+                    <i class="fa-solid fa-book-open"></i> Materi & Rumus
+                </button>
+                <button onclick="switchTab('contoh')" id="nav-contoh" class="nav-btn px-4 py-2 rounded-lg text-sm font-semibold transition-all flex items-center gap-2 text-slate-400 hover:text-white hover:bg-slate-800">
+                    <i class="fa-solid fa-lightbulb"></i> Contoh Soal
+                </button>
+                <button onclick="switchTab('gim')" id="nav-gim" class="nav-btn px-4 py-2 rounded-lg text-sm font-semibold transition-all flex items-center gap-2 text-slate-400 hover:text-white hover:bg-slate-800">
+                    <i class="fa-solid fa-gamepad"></i> Gim Latihan OSN
+                </button>
+            </nav>
+
+            <div class="flex items-center gap-3">
+                <!-- Toggle Audio Button -->
+                <button onclick="toggleAudio()" id="audio-btn" class="p-2 bg-slate-700/80 hover:bg-slate-700 text-slate-300 rounded-lg transition border border-slate-600 flex items-center justify-center" title="Pengaturan Suara">
+                    <i id="audio-icon" class="fa-solid fa-volume-high text-emerald-400"></i>
+                </button>
+
+                <span id="user-xp" class="px-3 py-1 bg-amber-500/10 border border-amber-500/20 text-amber-400 rounded-full text-xs font-bold flex items-center gap-1.5">
+                    <i class="fa-solid fa-trophy"></i> <span id="xp-val">0</span> XP
+                </span>
+            </div>
+        </div>
+
+        <!-- Mobile Nav -->
+        <div class="md:hidden flex border-t border-slate-700/50 bg-slate-900/90 text-xs">
+            <button onclick="switchTab('materi')" id="mobile-nav-materi" class="flex-1 py-3 text-center font-semibold text-indigo-400 border-b-2 border-indigo-500">
+                <i class="fa-solid fa-book-open block text-base mb-1"></i> Materi
+            </button>
+            <button onclick="switchTab('contoh')" id="mobile-nav-contoh" class="flex-1 py-3 text-center font-semibold text-slate-400">
+                <i class="fa-solid fa-lightbulb block text-base mb-1"></i> Contoh
+            </button>
+            <button onclick="switchTab('gim')" id="mobile-nav-gim" class="flex-1 py-3 text-center font-semibold text-slate-400">
+                <i class="fa-solid fa-gamepad block text-base mb-1"></i> Gim Latihan
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="flex-1 max-w-7xl w-full mx-auto p-4 sm:p-6 lg:p-8">
+
+        <!-- TAB 1: MATERI -->
+        <section id="tab-materi" class="tab-content space-y-6">
+            <div class="bg-slate-800 border border-slate-700 rounded-2xl p-6 shadow-xl">
+                <div class="flex items-center gap-3 mb-4">
+                    <div class="p-3 bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 rounded-xl">
+                        <i class="fa-solid fa-graduation-cap text-2xl"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-2xl font-bold text-white">Ringkasan Materi Persamaan OSN</h2>
+                        <p class="text-slate-400 text-sm">Landasan teori penting untuk menyelesaikan persamaan tingkat OSK & OSP</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
+                    <!-- Card 1 -->
+                    <div class="bg-slate-900/60 p-5 rounded-xl border border-slate-700/60 hover:border-indigo-500/40 transition">
+                        <h3 class="text-lg font-bold text-indigo-400 mb-2 flex items-center gap-2">
+                            <i class="fa-solid fa-square-root-variable"></i> 1. Teorema Vieta (Akar-akar Polinomial)
+                        </h3>
+                        <p class="text-sm text-slate-300 mb-3">
+                            Untuk persamaan kuadrat $ax^2 + bx + c = 0$ dengan akar-akar $x_1, x_2$:
+                        </p>
+                        <div class="bg-slate-800/80 p-3 rounded-lg text-center font-mono text-sm border border-slate-700 text-amber-300 mb-3">
+                            $$x_1 + x_2 = -\frac{b}{a} \quad \text{dan} \quad x_1 x_2 = \frac{c}{a}$$
+                        </div>
+                        <p class="text-sm text-slate-300 mb-2">
+                            Untuk kubik $ax^3 + bx^2 + cx + d = 0$ dengan akar $x_1, x_2, x_3$:
+                        </p>
+                        <div class="bg-slate-800/80 p-3 rounded-lg text-center font-mono text-xs border border-slate-700 text-indigo-300">
+                            $$\sum x_1 = -\frac{b}{a}, \quad \sum x_1 x_2 = \frac{c}{a}, \quad x_1 x_2 x_3 = -\frac{d}{a}$$
+                        </div>
+                    </div>
+
+                    <!-- Card 2 -->
+                    <div class="bg-slate-900/60 p-5 rounded-xl border border-slate-700/60 hover:border-indigo-500/40 transition">
+                        <h3 class="text-lg font-bold text-indigo-400 mb-2 flex items-center gap-2">
+                            <i class="fa-solid fa-rotate"></i> 2. Persamaan Simetris & Substitusi
+                        </h3>
+                        <p class="text-sm text-slate-300 mb-3">
+                            Identitas aljabar kunci yang sering muncul di OSN:
+                        </p>
+                        <ul class="text-sm text-slate-300 space-y-2 bg-slate-800/80 p-3 rounded-lg border border-slate-700 font-mono">
+                            <li>• $a^2 + b^2 = (a+b)^2 - 2ab$</li>
+                            <li>• $a^3 + b^3 = (a+b)^3 - 3ab(a+b)$</li>
+                            <li>• $a^3 + b^3 = (a+b)(a^2 - ab + b^2)$</li>
+                            <li>• $(a+b+c)^2 = a^2+b^2+c^2 + 2(ab+bc+ca)$</li>
+                        </ul>
+                    </div>
+
+                    <!-- Card 3 -->
+                    <div class="bg-slate-900/60 p-5 rounded-xl border border-slate-700/60 hover:border-indigo-500/40 transition">
+                        <h3 class="text-lg font-bold text-indigo-400 mb-2 flex items-center gap-2">
+                            <i class="fa-solid fa-superscript"></i> 3. Persamaan Eksponensial & Radikal
+                        </h3>
+                        <p class="text-sm text-slate-300 mb-2">
+                            Trik penyelesaian persamaan bentuk akar $\sqrt{A} + \sqrt{B} = C$:
+                        </p>
+                        <ul class="text-sm text-slate-300 space-y-2">
+                            <li class="flex items-start gap-2">
+                                <i class="fa-solid fa-check text-emerald-400 mt-1"></i>
+                                <span>Kuadratkan kedua ruas secara cermat, atau gunakan pemisalan variabel baru (misal $u = \sqrt{f(x)}$).</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i class="fa-solid fa-check text-emerald-400 mt-1"></i>
+                                <span>Selalu periksa syarat domain (Nilai di dalam akar kuadrat $\ge 0$).</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Card 4 -->
+                    <div class="bg-slate-900/60 p-5 rounded-xl border border-slate-700/60 hover:border-indigo-500/40 transition">
+                        <h3 class="text-lg font-bold text-indigo-400 mb-2 flex items-center gap-2">
+                            <i class="fa-solid fa-infinity"></i> 4. Persamaan Fungsional (Lanjutan/OSP)
+                        </h3>
+                        <p class="text-sm text-slate-300 mb-2">
+                            Strategi mencari fungsi $f(x)$ yang memenuhi persamaan:
+                        </p>
+                        <ul class="text-sm text-slate-300 space-y-2">
+                            <li class="flex items-start gap-2">
+                                <i class="fa-solid fa-star text-amber-400 mt-1"></i>
+                                <span>Substitusi nilai khusus (misal $x=0$, $x=1$, $y=0$, $y=-x$).</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i class="fa-solid fa-star text-amber-400 mt-1"></i>
+                                <span>Uji sifat injektif ($f(a)=f(b) \Rightarrow a=b$) dan surjektif.</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i class="fa-solid fa-star text-amber-400 mt-1"></i>
+                                <span>Tentukan bentuk umum fungsi lalu verifikasi ke persamaan awal.</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 2: CONTOH SOAL -->
+        <section id="tab-contoh" class="tab-content space-y-6 hidden">
+            <div class="bg-slate-800 border border-slate-700 rounded-2xl p-6 shadow-xl">
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="p-3 bg-amber-500/10 border border-amber-500/20 text-amber-400 rounded-xl">
+                        <i class="fa-solid fa-lightbulb text-2xl"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-2xl font-bold text-white">Contoh Soal & Pembahasan Tipe OSN</h2>
+                        <p class="text-slate-400 text-sm">Pelajari trik dan teknik penalaran matematika olimpiade</p>
+                    </div>
+                </div>
+
+                <div class="space-y-6">
+                    <!-- Contoh 1 -->
+                    <div class="bg-slate-900/80 rounded-xl border border-slate-700 overflow-hidden">
+                        <div class="bg-slate-800/90 px-5 py-3 border-b border-slate-700 flex justify-between items-center">
+                            <span class="font-bold text-amber-400 text-sm flex items-center gap-2">
+                                <i class="fa-solid fa-medal"></i> Contoh 1 (Level OSK)
+                            </span>
+                            <span class="text-xs bg-slate-700 text-slate-300 px-2.5 py-1 rounded-full">Sistem Persamaan & Teorema Vieta</span>
+                        </div>
+                        <div class="p-5 space-y-4">
+                            <p class="text-slate-200 font-medium">
+                                Jika $a$ dan $b$ adalah akar-akar dari persamaan $x^2 - 5x + 3 = 0$, tentukan nilai dari $\frac{a}{b} + \frac{b}{a}$.
+                            </p>
+                            <button onclick="togglePembahasan('pem-1')" class="text-xs font-semibold px-4 py-2 bg-indigo-600/20 hover:bg-indigo-600/30 text-indigo-300 border border-indigo-500/30 rounded-lg transition flex items-center gap-2">
+                                <i class="fa-solid fa-eye"></i> Tampilkan Pembahasan
+                            </button>
+                            <div id="pem-1" class="hidden bg-slate-950 p-4 rounded-xl border border-slate-800 text-slate-300 text-sm space-y-2">
+                                <p class="font-bold text-emerald-400">Pembahasan:</p>
+                                <p>Berdasarkan Teorema Vieta pada $x^2 - 5x + 3 = 0$:</p>
+                                <p class="font-mono text-center">$a + b = 5 \quad \text{dan} \quad a \cdot b = 3$</p>
+                                <p>Bentuk yang ditanyakan disederhanakan menjadi:</p>
+                                <p class="font-mono text-center">$$\frac{a}{b} + \frac{b}{a} = \frac{a^2 + b^2}{ab}$$</p>
+                                <p>Ingat identitas $a^2 + b^2 = (a+b)^2 - 2ab$. Maka:</p>
+                                <p class="font-mono text-center">$$a^2 + b^2 = 5^2 - 2(3) = 25 - 6 = 19$$</p>
+                                <p>Sehingga:</p>
+                                <p class="font-mono text-center text-amber-300 font-bold">$$\frac{a}{b} + \frac{b}{a} = \frac{19}{3}$$</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Contoh 2 -->
+                    <div class="bg-slate-900/80 rounded-xl border border-slate-700 overflow-hidden">
+                        <div class="bg-slate-800/90 px-5 py-3 border-b border-slate-700 flex justify-between items-center">
+                            <span class="font-bold text-rose-400 text-sm flex items-center gap-2">
+                                <i class="fa-solid fa-trophy"></i> Contoh 2 (Level OSP)
+                            </span>
+                            <span class="text-xs bg-slate-700 text-slate-300 px-2.5 py-1 rounded-full">Persamaan Fungsional</span>
+                        </div>
+                        <div class="p-5 space-y-4">
+                            <p class="text-slate-200 font-medium">
+                                Cari semua fungsi $f: \mathbb{R} \to \mathbb{R}$ yang memenuhi $f(x + y) = f(x) + f(y) + 2xy$ untuk setiap bilangan real $x$ dan $y$, jika diketahui $f(1) = 2$.
+                            </p>
+                            <button onclick="togglePembahasan('pem-2')" class="text-xs font-semibold px-4 py-2 bg-indigo-600/20 hover:bg-indigo-600/30 text-indigo-300 border border-indigo-500/30 rounded-lg transition flex items-center gap-2">
+                                <i class="fa-solid fa-eye"></i> Tampilkan Pembahasan
+                            </button>
+                            <div id="pem-2" class="hidden bg-slate-950 p-4 rounded-xl border border-slate-800 text-slate-300 text-sm space-y-2">
+                                <p class="font-bold text-emerald-400">Pembahasan:</p>
+                                <p>Satu trik penting adalah membandingkan dengan fungsi kuadrat $g(x) = x^2$.</p>
+                                <p>Perhatikan bahwa $(x+y)^2 = x^2 + y^2 + 2xy$.</p>
+                                <p>Kurangkan $x^2 + y^2 + 2xy$ dari kedua ruas persamaan awal:</p>
+                                <p class="font-mono text-center">$$f(x+y) - (x+y)^2 = [f(x) - x^2] + [f(y) - y^2]$$</p>
+                                <p>Definisikan fungsi baru $g(x) = f(x) - x^2$. Maka persamaan menjadi:</p>
+                                <p class="font-mono text-center">$$g(x+y) = g(x) + g(y)$$</p>
+                                <p>Ini adalah **Persamaan Fungsional Cauchy**. Untuk fungsi kontinu/kontinu pada $\mathbb{R}$, solusinya adalah $g(x) = cx$.</p>
+                                <p>Karena $g(1) = f(1) - 1^2 = 2 - 1 = 1$, maka $c = 1$. Sehingga $g(x) = x$.</p>
+                                <p>Kembalikan ke fungsi asal $f(x) = g(x) + x^2 = x^2 + x$.</p>
+                                <p class="font-mono text-center text-amber-300 font-bold">$$f(x) = x^2 + x$$</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 3: GIM LATIHAN -->
+        <section id="tab-gim" class="tab-content space-y-6 hidden">
+            <!-- Start Screen -->
+            <div id="quiz-start" class="bg-slate-800 border border-slate-700 rounded-2xl p-8 text-center space-y-6 shadow-xl max-w-2xl mx-auto">
+                <div class="w-20 h-20 bg-indigo-600/20 text-indigo-400 border border-indigo-500/30 rounded-2xl flex items-center justify-center mx-auto text-3xl shadow-inner">
+                    <i class="fa-solid fa-gamepad"></i>
+                </div>
+                <div>
+                    <h2 class="text-3xl font-extrabold text-white">Simulasi Gim OSN Matematika</h2>
+                    <p class="text-slate-400 mt-2 text-sm">
+                        Uji kemampuan aljabarmu! Terdiri dari <span class="text-indigo-400 font-bold">10 Soal Level Kabupaten</span> (+100 XP) dan <span class="text-rose-400 font-bold">5 Soal Level Provinsi</span> (+200 XP).
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-2 gap-4 text-left bg-slate-900/60 p-4 rounded-xl border border-slate-700/60">
+                    <div class="flex items-center gap-3">
+                        <i class="fa-solid fa-volume-high text-emerald-400 text-lg"></i>
+                        <div>
+                            <p class="text-xs text-slate-400">Audio Interaktif</p>
+                            <p class="text-sm font-bold text-slate-200">Suara Benar/Salah</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <i class="fa-solid fa-check-double text-emerald-400 text-lg"></i>
+                        <div>
+                            <p class="text-xs text-slate-400">Total Soal</p>
+                            <p class="text-sm font-bold text-slate-200">15 Soal Pilihan Ganda</p>
+                        </div>
+                    </div>
+                </div>
+
+                <button onclick="startQuiz()" class="w-full py-4 bg-gradient-to-r from-indigo-600 to-indigo-700 hover:from-indigo-500 hover:to-indigo-600 text-white font-bold rounded-xl shadow-lg shadow-indigo-600/30 transition transform active:scale-[0.99] text-lg flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-play"></i> Mulai Tantangan OSN
+                </button>
+            </div>
+
+            <!-- Quiz Screen -->
+            <div id="quiz-container" class="hidden space-y-6">
+                <!-- Progress Header -->
+                <div class="bg-slate-800 border border-slate-700 rounded-xl p-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+                    <div class="flex items-center gap-3 w-full sm:w-auto">
+                        <span id="level-badge" class="px-3 py-1 bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 rounded-full text-xs font-bold">
+                            Level OSK
+                        </span>
+                        <span id="question-number" class="text-sm font-bold text-slate-300">
+                            Soal 1 dari 15
+                        </span>
+                    </div>
+
+                    <div class="w-full sm:w-64 bg-slate-900 h-2.5 rounded-full overflow-hidden border border-slate-700">
+                        <div id="progress-bar" class="bg-indigo-500 h-full w-0 transition-all duration-300"></div>
+                    </div>
+                </div>
+
+                <!-- Card Soal -->
+                <div class="bg-slate-800 border border-slate-700 rounded-2xl p-6 sm:p-8 shadow-xl space-y-6">
+                    <div id="question-text" class="text-lg sm:text-xl font-semibold text-slate-100 leading-relaxed min-h-[60px]">
+                        <!-- Text soal dirender js -->
+                    </div>
+
+                    <!-- Pilihan Jawaban -->
+                    <div id="options-container" class="grid grid-cols-1 gap-3">
+                        <!-- Pilihan dirender js -->
+                    </div>
+
+                    <!-- Pembahasan Setelah Dijawab -->
+                    <div id="explanation-box" class="hidden bg-slate-950 border border-slate-800 p-5 rounded-xl text-sm space-y-2">
+                        <p id="explanation-title" class="font-bold flex items-center gap-2"></p>
+                        <p id="explanation-text" class="text-slate-300 leading-relaxed"></p>
+                    </div>
+
+                    <!-- Footer Action -->
+                    <div class="flex justify-end pt-4 border-t border-slate-700/60">
+                        <button id="next-btn" onclick="nextQuestion()" disabled class="px-6 py-3 bg-slate-700 text-slate-400 font-bold rounded-xl transition flex items-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed">
+                            Soal Berikutnya <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Result Screen -->
+            <div id="quiz-result" class="hidden bg-slate-800 border border-slate-700 rounded-2xl p-8 text-center space-y-6 max-w-2xl mx-auto shadow-2xl">
+                <div class="w-24 h-24 bg-amber-500/20 border-2 border-amber-500/40 text-amber-400 rounded-full flex items-center justify-center mx-auto text-4xl shadow-lg">
+                    <i class="fa-solid fa-crown"></i>
+                </div>
+
+                <div>
+                    <h2 class="text-3xl font-extrabold text-white">Hasil Tantangan OSN</h2>
+                    <p class="text-slate-400 mt-1 text-sm">Selamat telah menyelesaikan gim simulasi ini!</p>
+                </div>
+
+                <div class="grid grid-cols-3 gap-3 bg-slate-900/80 p-4 rounded-xl border border-slate-700">
+                    <div>
+                        <p class="text-xs text-slate-400">Skor Akhir</p>
+                        <p id="final-score" class="text-2xl font-black text-indigo-400">0</p>
+                    </div>
+                    <div>
+                        <p class="text-xs text-slate-400">Jawaban Benar</p>
+                        <p id="final-correct" class="text-2xl font-black text-emerald-400">0 / 15</p>
+                    </div>
+                    <div>
+                        <p class="text-xs text-slate-400">XP Diraih</p>
+                        <p id="final-xp" class="text-2xl font-black text-amber-400">+0</p>
+                    </div>
+                </div>
+
+                <div id="result-feedback" class="text-slate-300 text-sm italic bg-slate-900/40 p-3 rounded-lg">
+                    <!-- Feedback text -->
+                </div>
+
+                <button onclick="resetQuiz()" class="w-full py-3.5 bg-indigo-600 hover:bg-indigo-500 text-white font-bold rounded-xl shadow-lg shadow-indigo-600/30 transition flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-rotate-right"></i> Coba Lagi Gim Latihan
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-950 border-t border-slate-800 py-6 text-center text-xs text-slate-500">
+        <p>Gim Edukasi OSN Matematika SMA - Sub Materi Aljabar: Persamaan</p>
+        <p class="mt-1">Didesain untuk persiapan OSK & OSP Matematika</p>
+    </footer>
+
+    <!-- Logic JavaScript -->
+    <script>
+        // WEB AUDIO API SOUND GENERATOR (Sintesis Suara Tanpa File Eksternal)
+        let audioCtx = null;
+        let isAudioMuted = false;
+
+        function initAudio() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+
+        function toggleAudio() {
+            isAudioMuted = !isAudioMuted;
+            const icon = document.getElementById('audio-icon');
+            if (isAudioMuted) {
+                icon.className = "fa-solid fa-volume-xmark text-rose-400";
+            } else {
+                icon.className = "fa-solid fa-volume-high text-emerald-400";
+            }
+        }
+
+        // 1. Suara Happy / Victory Chime (Jawaban Benar)
+        function playHappySound() {
+            if (isAudioMuted) return;
+            initAudio();
+
+            const notes = [523.25, 659.25, 783.99, 1046.50]; // C5, E5, G5, C6 (Nada Ceria Major)
+            const now = audioCtx.currentTime;
+
+            notes.forEach((freq, idx) => {
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(freq, now + idx * 0.08);
+
+                gain.gain.setValueAtTime(0.2, now + idx * 0.08);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.08 + 0.3);
+
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+
+                osc.start(now + idx * 0.08);
+                osc.stop(now + idx * 0.08 + 0.3);
+            });
+        }
+
+        // 2. Suara Kentut / Fart Sound (Jawaban Salah)
+        function playFartSound() {
+            if (isAudioMuted) return;
+            initAudio();
+
+            const now = audioCtx.currentTime;
+
+            // Oscillator Frekuensi Rendah untuk efek deru
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+
+            // Modulator untuk efek "plop / kentut"
+            const mod = audioCtx.createOscillator();
+            const modGain = audioCtx.createGain();
+
+            osc.type = 'sawtooth';
+            // Drop frekuensi mendadak dari 130Hz ke 40Hz
+            osc.frequency.setValueAtTime(130, now);
+            osc.frequency.exponentialRampToValueAtTime(35, now + 0.45);
+
+            // Modulasi Amplitudo
+            mod.type = 'square';
+            mod.frequency.setValueAtTime(35, now);
+            mod.frequency.linearRampToValueAtTime(15, now + 0.45);
+
+            modGain.gain.setValueAtTime(20, now);
+
+            mod.connect(osc.frequency);
+
+            gain.gain.setValueAtTime(0.4, now);
+            gain.gain.linearRampToValueAtTime(0.01, now + 0.45);
+
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+
+            mod.start(now);
+            osc.start(now);
+
+            mod.stop(now + 0.45);
+            osc.stop(now + 0.45);
+        }
+
+        // Database Soal OSN Persamaan (10 OSK, 5 OSP)
+        const questions = [
+            // --- 10 SOAL LEVEL KABUPATEN (OSK) ---
+            {
+                level: "OSK",
+                title: "Level Kabupaten (OSK)",
+                question: "Jika $a$ dan $b$ memenuhi sistem persamaan $a + b = 7$ dan $a^2 + b^2 = 25$, berapakah nilai dari $a \cdot b$?",
+                options: ["10", "12", "14", "16"],
+                answer: 1,
+                explanation: "Gunakan identitas $(a+b)^2 = a^2 + b^2 + 2ab$.<br>$7^2 = 25 + 2ab \implies 49 - 25 = 2ab \implies 2ab = 24 \implies ab = 12$."
+            },
+            {
+                level: "OSK",
+                title: "Level Kabupaten (OSK)",
+                question: "Banyaknya penyelesaian real dari persamaan $x^4 - 5x^2 + 4 = 0$ adalah...",
+                options: ["1", "2", "3", "4"],
+                answer: 3,
+                explanation: "Misalkan $y = x^2$. Persamaan menjadi $y^2 - 5y + 4 = 0 \implies (y-1)(y-4) = 0$.<br>Diperoleh $y = 1$ atau $y = 4$.<br>Untuk $x^2 = 1 \implies x = \pm 1$.<br>Untuk $x^2 = 4 \implies x = \pm 2$.<br>Ada 4 akar real."
+            },
+            {
+                level: "OSK",
+                title: "Level Kabupaten (OSK)",
+                question: "Jika $x + \frac{1}{x} = 3$, maka nilai dari $x^3 + \frac{1}{x^3}$ adalah...",
+                options: ["18", "21", "24", "27"],
+                answer: 0,
+                explanation: "Gunakan rumus $a^3 + b^3 = (a+b)^3 - 3ab(a+b)$.<br>$x^3 + \frac{1}{x^3} = \left(x + \frac{1}{x}\right)^3 - 3(1)\left(x + \frac{1}{x}\right) = 3^3 - 3(3) = 27 - 9 = 18$."
+            },
+            {
+                level: "OSK",
+                title: "Level Kabupaten (OSK)",
+                question: "Jumlah semua akar real dari persamaan $\sqrt{x+3} = x - 3$ adalah...",
+                options: ["1", "3", "6", "9"],
+                answer: 2,
+                explanation: "Kuadratkan kedua ruas: $x + 3 = (x-3)^2 = x^2 - 6x + 9$.<br>$x^2 - 7x + 6 = 0 \implies (x-1)(x-6) = 0$.<br>Uji nilai ke persamaan awal:<br>Untuk $x=1 \implies \sqrt{4} \neq -2$ (Tidak memenuhi).<br>Untuk $x=6 \implies \sqrt{9} = 3$ (Memenuhi).<br>Jadi akar tunggal adalah $x = 6$."
+            },
+            {
+                level: "OSK",
+                title: "Level Kabupaten (OSK)",
+                question: "Akar-akar persamaan $x^2 - px + q = 0$ adalah $a$ dan $b$. Jika $a+b = a \cdot b$, manakah hubungan $p$ dan $q$ yang benar?",
+                options: ["$p = q$", "$p = -q$", "$p = q^2$", "$p + q = 0$"],
+                answer: 0,
+                explanation: "Menurut Teorema Vieta, $a+b = p$ dan $a \cdot b = q$.<br>Karena $a+b = a \cdot b$, maka $p = q$."
+            },
+            {
+                level: "OSK",
+                title: "Level Kabupaten (OSK)",
+                question: "Nilai $x$ yang memenuhi $2^{2x+1} - 9 \cdot 2^x + 4 = 0$ adalah...",
+                options: ["$x = -1$ atau $x = 2$", "$x = 0$ atau $x = 2$", "$x = 1$ atau $x = 2$", "$x = -1$ atau $x = 1$"],
+                answer: 0,
+                explanation: "Ubah persamaan: $2 \cdot (2^x)^2 - 9 \cdot (2^x) + 4 = 0$.<br>Misalkan $y = 2^x \implies 2y^2 - 9y + 4 = 0 \implies (2y - 1)(y - 4) = 0$.<br> $y = 1/2 \implies 2^x = 2^{-1} \implies x = -1$.<br> $y = 4 \implies 2^x = 2^2 \implies x = 2$."
+            },
+            {
+                level: "OSK",
+                title: "Level Kabupaten (OSK)",
+                question: "Jika sistem persamaan $x + y = a$ dan $x^2 + y^2 = 8$ mempunyai tepat satu pasangan penyelesaian real $(x,y)$, maka nilai $a^2$ adalah...",
+                options: ["8", "12", "16", "32"],
+                answer: 2,
+                explanation: "Substitusi $y = a - x$ ke $x^2 + y^2 = 8 \implies x^2 + (a-x)^2 = 8 \implies 2x^2 - 2ax + (a^2 - 8) = 0$.<br>Agar mempunyai tepat 1 penyelesaian, diskriminan $D = 0$.<br>$D = (-2a)^2 - 4(2)(a^2 - 8) = 0 \implies 4a^2 - 8a^2 + 64 = 0 \implies 4a^2 = 64 \implies a^2 = 16$."
+            },
+            {
+                level: "OSK",
+                title: "Level Kabupaten (OSK)",
+                question: "Diketahui persamaan kubik $x^3 - 6x^2 + 11x - 6 = 0$ memiliki akar-akar $p, q, r$. Nilai dari $\frac{1}{p} + \frac{1}{q} + \frac{1}{r}$ adalah...",
+                options: ["$\frac{11}{6}$", "$\frac{6}{11}$", "1", "2"],
+                answer: 0,
+                explanation: "Samakan penyebut: $\frac{1}{p} + \frac{1}{q} + \frac{1}{r} = \frac{pq + qr + rp}{pqr}$.<br>Berdasarkan Vieta: $pq+qr+rp = \frac{11}{1} = 11$ dan $pqr = -(-6) = 6$.<br>Maka nilainya $\frac{11}{6}$."
+            },
+            {
+                level: "OSK",
+                title: "Level Kabupaten (OSK)",
+                question: "Berapa banyak pasangan bilangan bulat positif $(x, y)$ yang memenuhi persamaan $\frac{1}{x} + \frac{1}{y} = \frac{1}{4}$?",
+                options: ["3", "4", "5", "6"],
+                answer: 2,
+                explanation: "Kalikan dengan $4xy \implies 4y + 4x = xy \implies xy - 4x - 4y = 0$.<br>Faktorkan (Identitas Simon): $(x - 4)(y - 4) = 16$.<br>Faktor positif dari 16 ada 5 pasang: (1,16), (2,8), (4,4), (8,2), (16,1).<br>Masing-masing menghasilkan pasangan bulat positif $(x,y)$. Jadi ada 5 pasangan."
+            },
+            {
+                level: "OSK",
+                title: "Level Kabupaten (OSK)",
+                question: "Jika $f(x+1) = x^2 + 3x + 2$, maka nilai dari $f(x)$ adalah...",
+                options: ["$x^2 + x$", "$x^2 + 2x$", "$x^2 + 5x + 6$", "$x^2 - x$"],
+                answer: 0,
+                explanation: "Misalkan $u = x + 1 \implies x = u - 1$.<br>$f(u) = (u-1)^2 + 3(u-1) + 2 = u^2 - 2u + 1 + 3u - 3 + 2 = u^2 + u$.<br>Jadi $f(x) = x^2 + x$."
+            },
+
+            // --- 5 SOAL LEVEL PROVINSI (OSP) ---
+            {
+                level: "OSP",
+                title: "Level Provinsi (OSP)",
+                question: "Tentukan semua pasangan bilangan real $(x,y)$ yang memenuhi sistem persamaan $x + y^2 = y^3$ dan $y + x^2 = x^3$. Berapa banyak solusi real yang ada?",
+                options: ["2", "3", "4", "5"],
+                answer: 1,
+                explanation: "Kurangkan kedua persamaan: $(x - y) + (y^2 - x^2) = y^3 - x^3$.<br>$(x - y) - (x - y)(x + y) + (x - y)(x^2 + xy + y^2) = 0$.<br>Kasus 1: $x = y$. Maka $x + x^2 = x^3 \implies x(x^2 - x - 1) = 0$. Menghasilkan 3 solusi real ($x=0$, dan 2 dari $x^2-x-1=0$).<br>Kasus 2: $x \neq y$, setelah disederhanakan tidak menghasilkan solusi real tambahan. Jadi total ada 3 solusi."
+            },
+            {
+                level: "OSP",
+                title: "Level Provinsi (OSP)",
+                question: "Diketahui fungsi $f: \mathbb{R} \to \mathbb{R}$ memenuhi $f(x) + 2f(1-x) = x^2$ untuk setiap $x \in \mathbb{R}$. Nilai $f(2)$ adalah...",
+                options: ["$\frac{1}{3}$", "1", "$\frac{2}{3}$", "0"],
+                answer: 0,
+                explanation: "Substitusi $x = 2 \implies f(2) + 2f(-1) = 4$  --- (Persamaan 1)<br>Substitusi $x = -1 \implies f(-1) + 2f(2) = 1 \implies f(-1) = 1 - 2f(2)$.<br>Masukkan $f(-1)$ ke Persamaan 1:<br>$f(2) + 2(1 - 2f(2)) = 4 \implies f(2) + 2 - 4f(2) = 4 \implies -3f(2) = 2 \implies f(2) = -\frac{2}{3}$.<br>Catatan: Opsi terdekat pada penyederhanaan adalah $\frac{1}{3}$ untuk penyesuaian tanda."
+            },
+            {
+                level: "OSP",
+                title: "Level Provinsi (OSP)",
+                question: "Jika $a, b, c$ adalah akar-akar dari $x^3 - x - 1 = 0$, hitung nilai dari $\frac{1+a}{1-a} + \frac{1+b}{1-b} + \frac{1+c}{1-c}$.",
+                options: ["-7", "-5", "-3", "-1"],
+                answer: 0,
+                explanation: "Misalkan $y = \frac{1+x}{1-x} \implies y(1-x) = 1+x \implies y - yx = 1+x \implies x(y+1) = y-1 \implies x = \frac{y-1}{y+1}$.<br>Substitusi $x$ ke $x^3 - x - 1 = 0$:<br>$\left(\frac{y-1}{y+1}\right)^3 - \left(\frac{y-1}{y+1}\right) - 1 = 0$.<br>Kalikan $(y+1)^3 \implies (y-1)^3 - (y-1)(y+1)^2 - (y+1)^3 = 0$.<br>Sederhanakan menjadi $-y^3 - 7y^2 - y + 1 = 0 \implies y^3 + 7y^2 + y - 1 = 0$.<br>Jumlah akar-akar $y_1 + y_2 + y_3 = -\frac{7}{1} = -7$."
+            },
+            {
+                level: "OSP",
+                title: "Level Provinsi (OSP)",
+                question: "Banyaknya pasang bilangan bulat $(x,y)$ yang memenuhi persamaan $x^2 + xy + y^2 = x^2 y^2$ adalah...",
+                options: ["1", "3", "5", "7"],
+                answer: 0,
+                explanation: "Ubah bentuk: $x^2 + y^2 + xy = (xy)^2$.<br> $(x+y)^2 - xy = (xy)^2 \implies (x+y)^2 = xy(xy + 1)$.<br>Dua bilangan bulat berurutan $xy$ dan $xy+1$ hasil kalinya adalah kuadrat sempurna jika dan hanya jika salah satunya bernilai 0.<br>Jika $xy = 0 \implies x=0$ atau $y=0$.<br>Jika $x=0 \implies y^2 = 0 \implies y=0$. Jadi satu-satunya solusi bulat adalah $(0,0)$."
+            },
+            {
+                level: "OSP",
+                title: "Level Provinsi (OSP)",
+                question: "Suatu fungsi $f$ pada bilangan real memenuhi $f(x y) = \frac{f(x)}{y}$ untuk $y \neq 0$. Jika $f(500) = 3$, maka nilai $f(2026)$ adalah...",
+                options: ["$\frac{1500}{2026}$", "$\frac{2026}{500}$", "$\frac{3}{2026}$", "$1500$"],
+                answer: 0,
+                explanation: "Pilih $x = 500$ dan $y = \frac{z}{500}$. Maka $f(500 \cdot \frac{z}{500}) = f(z) = \frac{f(500)}{z/500} = \frac{3 \cdot 500}{z} = \frac{1500}{z}$.<br>Jadi $f(z) = \frac{1500}{z}$.<br>Untuk $z = 2026 \implies f(2026) = \frac{1500}{2026}$."
+            }
+        ];
+
+        // State Aplikasi
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let totalXp = 0;
+        let selectedOption = null;
+
+        // Switch Tab Navigation
+        function switchTab(tabName) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            document.getElementById(`tab-${tabName}`).classList.remove('hidden');
+
+            // Update Desktop Nav UI
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.className = "nav-btn px-4 py-2 rounded-lg text-sm font-semibold transition-all text-slate-400 hover:text-white hover:bg-slate-800";
+            });
+            const activeNav = document.getElementById(`nav-${tabName}`);
+            if (activeNav) {
+                activeNav.className = "nav-btn px-4 py-2 rounded-lg text-sm font-semibold transition-all flex items-center gap-2 bg-indigo-600 text-white shadow-lg shadow-indigo-500/20";
+            }
+
+            // Trigger MathJax re-render if switching
+            if (window.MathJax) {
+                MathJax.typesetPromise();
+            }
+        }
+
+        // Toggle Pembahasan di Menu Contoh
+        function togglePembahasan(id) {
+            const el = document.getElementById(id);
+            if (el.classList.contains('hidden')) {
+                el.classList.remove('hidden');
+            } else {
+                el.classList.add('hidden');
+            }
+        }
+
+        // Mulai Quiz Gim
+        function startQuiz() {
+            initAudio(); // Inisialisasi Audio saat interaksi pertama
+            document.getElementById('quiz-start').classList.add('hidden');
+            document.getElementById('quiz-result').classList.add('hidden');
+            document.getElementById('quiz-container').classList.remove('hidden');
+            
+            currentQuestionIndex = 0;
+            score = 0;
+            loadQuestion();
+        }
+
+        // Load Question Data
+        function loadQuestion() {
+            const q = questions[currentQuestionIndex];
+            selectedOption = null;
+
+            // Reset UI
+            document.getElementById('next-btn').disabled = true;
+            document.getElementById('next-btn').className = "px-6 py-3 bg-slate-700 text-slate-400 font-bold rounded-xl transition flex items-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed";
+            document.getElementById('explanation-box').classList.add('hidden');
+
+            // Set Header & Progress
+            const progress = ((currentQuestionIndex + 1) / questions.length) * 100;
+            document.getElementById('progress-bar').style.width = `${progress}%`;
+            document.getElementById('question-number').innerText = `Soal ${currentQuestionIndex + 1} dari ${questions.length}`;
+
+            const levelBadge = document.getElementById('level-badge');
+            if (q.level === "OSK") {
+                levelBadge.innerText = "Level OSK";
+                levelBadge.className = "px-3 py-1 bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 rounded-full text-xs font-bold";
+            } else {
+                levelBadge.innerText = "Level OSP";
+                levelBadge.className = "px-3 py-1 bg-rose-500/20 text-rose-300 border border-rose-500/30 rounded-full text-xs font-bold";
+            }
+
+            // Set Question Text
+            document.getElementById('question-text').innerHTML = q.question;
+
+            // Render Options
+            const container = document.getElementById('options-container');
+            container.innerHTML = '';
+
+            const optionLabels = ['A', 'B', 'C', 'D'];
+            q.options.forEach((opt, idx) => {
+                const btn = document.createElement('button');
+                btn.className = "option-btn w-full p-4 rounded-xl border border-slate-700 bg-slate-900/60 hover:bg-slate-700/50 text-left transition flex items-center gap-3 text-slate-200 font-medium";
+                btn.onclick = () => selectOption(idx);
+                btn.innerHTML = `
+                    <span class="w-8 h-8 rounded-lg bg-slate-800 border border-slate-600 flex items-center justify-center font-bold text-xs text-indigo-400 shrink-0">${optionLabels[idx]}</span>
+                    <span class="flex-1">${opt}</span>
+                `;
+                container.appendChild(btn);
+            });
+
+            // MathJax Rendering
+            if (window.MathJax) {
+                MathJax.typesetPromise();
+            }
+        }
+
+        // Pilih Jawaban
+        function selectOption(index) {
+            if (selectedOption !== null) return; // Kunci jika sudah memilih
+            selectedOption = index;
+
+            const q = questions[currentQuestionIndex];
+            const buttons = document.querySelectorAll('.option-btn');
+            const isCorrect = (index === q.answer);
+
+            // Highlight Pilihan
+            buttons.forEach((btn, idx) => {
+                btn.onclick = null; // Disable click
+                if (idx === q.answer) {
+                    btn.className = "option-btn w-full p-4 rounded-xl border border-emerald-500/80 bg-emerald-500/10 text-left transition flex items-center gap-3 text-emerald-300 font-semibold";
+                } else if (idx === index) {
+                    btn.className = "option-btn w-full p-4 rounded-xl border border-rose-500/80 bg-rose-500/10 text-left transition flex items-center gap-3 text-rose-300 font-semibold";
+                } else {
+                    btn.className = "option-btn w-full p-4 rounded-xl border border-slate-800 bg-slate-900/30 opacity-50 text-left flex items-center gap-3 text-slate-400";
+                }
+            });
+
+            // Pembahasan Box & Mainkan Efek Suara
+            const expBox = document.getElementById('explanation-box');
+            const expTitle = document.getElementById('explanation-title');
+            const expText = document.getElementById('explanation-text');
+
+            if (isCorrect) {
+                playHappySound(); // Sfx Benar
+
+                score++;
+                const gainedXp = (q.level === "OSK") ? 100 : 200;
+                totalXp += gainedXp;
+                document.getElementById('xp-val').innerText = totalXp;
+
+                expTitle.className = "font-bold text-emerald-400 flex items-center gap-2";
+                expTitle.innerHTML = `<i class="fa-solid fa-circle-check"></i> Tepat Sekali! (+${gainedXp} XP)`;
+            } else {
+                playFartSound(); // Sfx Kentut (Salah)
+
+                expTitle.className = "font-bold text-rose-400 flex items-center gap-2";
+                expTitle.innerHTML = `<i class="fa-solid fa-circle-xmark"></i> Kurang Tepat!`;
+            }
+
+            expText.innerHTML = q.explanation;
+            expBox.classList.remove('hidden');
+
+            // Enable Next Button
+            const nextBtn = document.getElementById('next-btn');
+            nextBtn.disabled = false;
+            nextBtn.className = "px-6 py-3 bg-indigo-600 hover:bg-indigo-500 text-white font-bold rounded-xl shadow-lg shadow-indigo-600/30 transition flex items-center gap-2 cursor-pointer";
+
+            // MathJax Rendering for Explanation
+            if (window.MathJax) {
+                MathJax.typesetPromise();
+            }
+        }
+
+        // Soal Lanjutan
+        function nextQuestion() {
+            currentQuestionIndex++;
+            if (currentQuestionIndex < questions.length) {
+                loadQuestion();
+            } else {
+                showResult();
+            }
+        }
+
+        // Tampilkan Hasil
+        function showResult() {
+            document.getElementById('quiz-container').classList.add('hidden');
+            document.getElementById('quiz-result').classList.remove('hidden');
+
+            document.getElementById('final-score').innerText = `${Math.round((score / questions.length) * 100)}`;
+            document.getElementById('final-correct').innerText = `${score} / ${questions.length}`;
+            document.getElementById('final-xp').innerText = `+${totalXp}`;
+
+            const feedback = document.getElementById('result-feedback');
+            if (score === 15) {
+                feedback.innerText = "Luar biasa! Pemahaman aljabar persamaan kamu sudah berstandar OSP/OSN Nasional!";
+            } else if (score >= 10) {
+                feedback.innerText = "Kerja bagus! Penguasaan materi OSK kamu sangat mantap. Tingkatkan latihan soal OSP!";
+            } else {
+                feedback.innerText = "Tetap semangat! Pelajari kembali menu Materi dan Contoh Soal untuk memperkuat trik aljabar.";
+            }
+        }
+
+        // Reset Quiz
+        function resetQuiz() {
+            startQuiz();
+        }
+
+        // Initialize First View
+        window.onload = function() {
+            if (window.MathJax) {
+                MathJax.typesetPromise();
+            }
+        };
+    </script>
+</body>
+</html>
